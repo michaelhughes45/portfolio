@@ -1,4 +1,4 @@
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CodeCard } from "@/components/home/CodeCard";
 import { GitHubIcon } from "@/components/shared/BrandIcons";
 import { Container } from "@/components/shared/Container";
@@ -36,12 +36,6 @@ export function Hero({ projectCount }: HeroProps) {
                 See my work
                 <ArrowRight aria-hidden="true" />
               </a>
-            </Button>
-            <Button asChild variant="outline">
-              <ExternalAnchor href={links.resume}>
-                <FileText aria-hidden="true" />
-                Résumé
-              </ExternalAnchor>
             </Button>
             <Button asChild variant="outline">
               <ExternalAnchor href={links.github}>

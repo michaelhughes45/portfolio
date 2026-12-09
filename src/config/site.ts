@@ -31,15 +31,12 @@ export const siteConfig = {
     "Michael Hughes is a full-stack developer working in TypeScript, React and Node. Live, deployed projects with a case study for each.",
   // Placeholder until spec 10 picks the *.vercel.app name.
   siteUrl: "https://portfolio.vercel.app",
+  email: "michaeledhughes@gmail.com",
   links: {
     github: "https://github.com/michaelhughes45",
-    // TODO(spec 08): real email (as "mailto:…"), LinkedIn URL and "/resume.pdf" once they exist.
-    email: "#",
-    linkedin: "#",
-    resume: "#",
   },
   footerNote: "Built with Next.js · Hosted on Vercel",
-  // TODO(spec 08): Michael's real bio.
+  // TODO: Michael's real bio (he will supply it later).
   bio: "[Short bio placeholder: where you studied, what you enjoy building, what kind of role you're looking for.]",
 
   hero: {

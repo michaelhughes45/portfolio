@@ -1,15 +1,12 @@
-import { FileText, Mail } from "lucide-react";
-import { LinkedInIcon } from "@/components/shared/BrandIcons";
-import { ExternalAnchor } from "@/components/shared/ExternalAnchor";
+import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
 const BUTTON = "justify-start";
-const GHOST = `${BUTTON} border-white/15 bg-transparent hover:border-white/35 hover:bg-transparent`;
 
 /** Dark panel in both themes: the `dark` class scopes the dark tokens to its contents. */
 export function AboutPanel() {
-  const { sections, bio, links } = siteConfig;
+  const { sections, bio, email } = siteConfig;
 
   return (
     <div className="overflow-hidden rounded-[22px] bg-code min-[801px]:rounded-[28px]">
@@ -27,23 +24,14 @@ export function AboutPanel() {
         </div>
         <div className="relative grid gap-2.5">
           <Button asChild className={BUTTON}>
-            <ExternalAnchor href={links.email}>
+            <a href={`mailto:${email}`}>
               <Mail aria-hidden="true" />
               Email me
-            </ExternalAnchor>
+            </a>
           </Button>
-          <Button asChild variant="outline" className={GHOST}>
-            <ExternalAnchor href={links.linkedin}>
-              <LinkedInIcon />
-              LinkedIn
-            </ExternalAnchor>
-          </Button>
-          <Button asChild variant="outline" className={GHOST}>
-            <ExternalAnchor href={links.resume} download={links.resume === "#" ? undefined : true}>
-              <FileText aria-hidden="true" />
-              Download résumé
-            </ExternalAnchor>
-          </Button>
+          <p className="font-mono text-[14px] break-all text-muted-foreground select-all">
+            {email}
+          </p>
         </div>
       </div>
     </div>
