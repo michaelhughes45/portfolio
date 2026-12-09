@@ -1,20 +1,18 @@
-# Current Feature: 08 About and Contact
+# Current Feature
 
-Real contact details in the About panel. Résumé and LinkedIn dropped for now; bio and photo to come later.
+<!-- Feature name and short description -->
 
 ## Status
 
-Completed
+<!-- Not Started | In Progress | Completed -->
 
 ## Goals
 
-- Email in `src/config/site.ts`, "Email me" uses `mailto:` and the address is shown as copyable text.
-- Remove the Résumé buttons (hero and About) and the LinkedIn button; no `href="#"` links remain.
-- Hero text confirmed as accurate.
+<!-- Goals and requirements -->
 
 ## Notes
 
-- Bio stays a placeholder (TODO in `site.ts`) and the photo (`public/me.jpg`) is not built yet; Michael will supply both later.
+<!-- Any extra notes -->
 
 ## History
 
