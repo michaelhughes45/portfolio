@@ -1,18 +1,20 @@
-# Current Feature
+# Current Feature: 08 About and Contact
 
-<!-- Feature name and short description -->
+Real contact details in the About panel. Résumé and LinkedIn dropped for now; bio and photo to come later.
 
 ## Status
 
-<!-- Not Started | In Progress | Completed -->
+Completed
 
 ## Goals
 
-<!-- Goals and requirements -->
+- Email in `src/config/site.ts`, "Email me" uses `mailto:` and the address is shown as copyable text.
+- Remove the Résumé buttons (hero and About) and the LinkedIn button; no `href="#"` links remain.
+- Hero text confirmed as accurate.
 
 ## Notes
 
-<!-- Any extra notes -->
+- Bio stays a placeholder (TODO in `site.ts`) and the photo (`public/me.jpg`) is not built yet; Michael will supply both later.
 
 ## History
 
@@ -26,3 +28,4 @@
 - **2026-11-10 — 05 Home Page:** `src/components/home/`: `Hero` (grid + two `Glow`s, gradient headline, live project count in the intro), `CodeCard` (real text from `siteConfig.codeCard`, `{ projectCount: true }` value, `--color-code-*` tokens, rotated at ≥900px, scrollable focusable `pre`), `TechMarquee` (list rendered twice with per-item right padding so -50% loops seamlessly), `ProjectCard` (one `Link`, `--project` vars, `text-project-ink`, `sizes="(min-width: 760px) 50vw, 100vw"`), `NextProjectCard` (`showNextProjectCard`), `Steps`, `Toolbox`, `AboutPanel` (`.dark` scope inside a `bg-code` wrapper). All home copy in `site.ts` (`hero`, `codeCard`, `marquee`, `sections`, `steps`, `toolbox`; Lucide icons imported there); email/LinkedIn/résumé are `#` with TODO(spec 08). New shared `BrandIcons` (GitHub/LinkedIn) and `ExternalAnchor` (http(s) → new tab + arrow icon + sr-only note). `src/lib/format.ts` `numberWord` (tested, 36 tests). `globals.css`: `text-gradient-hero` (darker light-mode stops, ≥4.48:1), `text-project-ink` (accent 72% + foreground). Bricolage loads as a variable font with `axes: ["opsz"]` to match the prototype's narrower headings. Single-column grids need `grid-cols-1` (minmax(0,1fr)) or long content overflows at 375px. 404 links to `/#work`. Card links 404 until spec 06; Lighthouse not run yet.
 - **2026-11-11 — 06 Project Page:** `src/app/projects/[slug]/page.tsx` (`generateStaticParams`, `dynamicParams = false`, `notFound()`, per-project title/description; `--project`/`--project-2` on the wrapper; SSG ●). `src/components/project/`: `ProjectHero` (accent glows, back link, status, live/code buttons; takes `MetaRow` + cover `BrowserFrame` with `priority` as children), `MetaRow` (`dl`, 2×2 below 720px), `Toc` (client, sticky `top-24`, IntersectionObserver `-40% 0px -55% 0px`, `aria-current="location"`, hidden below 900px), `ProjectSection` (eyebrow in `text-project-ink` + h2; `scroll-mt-4` because it adds to the global 80px `scroll-padding-top`), `ProblemSolution`, `FeatureGrid`, `StackList` (badges `aria-hidden`), `ArchDiagram` (flex flow, arrows `aria-hidden`, sr-only summary, stacks below 720px), `Challenges` (`ol`), `ProjectPager` (hidden when only one project). `ProjectBody` renamed `MdxBody`. Section labels/headings in `siteConfig.projectSections`. Accent button now `color-mix(--project 75%, black)` so white text passes 4.5:1 (#16a34a was 3.3:1). Small labels use `text-muted-foreground` instead of `text-faint`. On Windows, stopping a background `next start`/`next dev` task can leave the node process holding the port; kill it by PID.
 - **2026-11-11 — 07 Project Write-ups:** `content/projects/pokettrpg.mdx` and `ez-rentals.mdx` added, `task-master.mdx` revised; every claim checked against each repo, then the content-reviewer's High findings fixed. Corrections vs the prototype copy: Task Master "76 unit tests" → "edge cases covered by unit tests", email verification is optional (off in production until a Resend domain is verified; reword when it's on), calendar is day/week/month; PokéTTRPG polls every 3 s, @smogon/calc runs with Gen 9 rules plus the app's own rules, PokeAPI supplies species/abilities/moves/evolutions (not items), status "Live · in development", timeline "2026 – present", unofficial fan-project note in the MDX body; Ez Rentals is plain JavaScript, uses `fetch` not Axios, only applies `helmet.crossOriginResourcePolicy`, issues a JWT that no route verifies (stated honestly in the security challenge), `isSeeded` guards only the listing/booking DELETE routes plus a nightly GitHub Actions reseed, role "Solo: design, build, deploy (school capstone)". Covers 1280×800 light from the live sites with Playwright (viewport screenshot, scrollbars hidden via injected CSS): Task Master sign-in page (the seeded demo user only exists on the dev DB), PokéTTRPG landing page, Ez Rentals `/properties/search/all` with the demo banner kept; Ez Rentals compressed with sharp palette PNG (562 → 182 KB). Playwright MCP can only save inside the project (use `.playwright-mcp/`). YAML values containing `: ` must be quoted.
+- **2026-12-09 — 08 About and Contact:** Michael decided against a résumé on the site for now, and against LinkedIn. Removed the hero "Résumé" and About "Download résumé"/"LinkedIn" buttons and `links.resume`/`links.linkedin`; `LinkedInIcon` kept in `BrandIcons` for later. `siteConfig.email` (`michaeledhughes@gmail.com`) replaces `links.email`; About shows a plain `mailto:` "Email me" button with the address as `select-all` mono text below it. Bio placeholder and photo deferred (Michael will provide them). Overview and spec 08 updated (résumé and LinkedIn on the Roadmap). No `href="#"` links remain.

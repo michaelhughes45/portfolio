@@ -56,19 +56,18 @@ Non-goals: a blog, a CMS or admin panel, a database, user accounts, a contact fo
 | --- | --- |
 | `/` | Home: hero, tech strip, project cards, How I build, Toolbox, About + contact |
 | `/projects/[slug]` | One case study per project, all from the same template |
-| `/resume.pdf` | Résumé download (static file in `public/`) |
 | `not-found` | Friendly 404 with links back home and to the projects |
 
 ### Home (`/`)
 
 Matches `context/mockup/index.html`:
 
-1. **Hero**: "Open to full-stack and front-end roles" status line, headline, short intro, buttons (See my work, Résumé, GitHub). On the right, a code-editor card summing up Michael's stack as a TypeScript object.
+1. **Hero**: "Open to full-stack and front-end roles" status line, headline, short intro, buttons (See my work, GitHub). On the right, a code-editor card summing up Michael's stack as a TypeScript object.
 2. **Tech strip**: a slow scrolling band of technologies (pauses with `prefers-reduced-motion`).
 3. **Projects**: a card per project (preview image, number + type, name, tagline, up to 4 tech chips, "View project →"). The whole card links to the project page. The last card is a dashed "Next project" placeholder (can be turned off in site config).
 4. **How I build**: four steps (Spec it, Branch it, Test it, Ship it).
 5. **Toolbox**: skills grouped as Frontend, Backend, Data, Tooling.
-6. **About + contact**: dark panel with a short bio and buttons for email, LinkedIn and résumé.
+6. **About + contact**: dark panel with a short bio and an email button. No résumé or LinkedIn on the site for now.
 
 ### Project page (`/projects/[slug]`)
 
@@ -231,7 +230,7 @@ public/projects/<slug>/                                          ├─ opengrap
 
 - All content is read on the server at build time. Nothing is fetched at runtime.
 - `dynamicParams = false` on `/projects/[slug]`, so unknown slugs are a 404.
-- Site-wide settings (name, email, LinkedIn, GitHub, résumé path, whether to show the "Next project" card, toolbox lists, How I build steps) live in `src/config/site.ts`, not in components.
+- Site-wide settings (name, email, GitHub, whether to show the "Next project" card, toolbox lists, How I build steps) live in `src/config/site.ts`, not in components.
 
 ---
 
@@ -251,8 +250,7 @@ portfolio/
 │  └─ skills/                   feature, add-project, research, cleanup, list-components
 ├─ content/projects/            _template.mdx + one .mdx per project
 ├─ public/
-│  ├─ projects/<slug>/cover.png
-│  └─ resume.pdf
+│  └─ projects/<slug>/cover.png
 ├─ scripts/check-content.ts     validates content + images (npm run check:content)
 └─ src/
    ├─ app/
@@ -297,7 +295,7 @@ Spec order:
 5. `05-home-page-spec.md`
 6. `06-project-page-spec.md`
 7. `07-project-writeups-spec.md`
-8. `08-about-resume-spec.md`
+8. `08-about-resume-spec.md` (bio, email and photo; résumé and LinkedIn dropped for now)
 9. `09-seo-share-images-spec.md`
 10. `10-deploy-spec.md`
 11. `11-add-project-workflow-spec.md`
@@ -322,13 +320,14 @@ After the 11 specs:
 - Optional: custom domain
 - Optional: short screen-recording GIFs on project pages
 - Optional: "Currently working on" strip on the home page
+- Optional: résumé download (`public/resume.pdf`) in the hero and About panel
+- Optional: LinkedIn button in the About panel
 
 ---
 
 ## ❓ Open Questions
 
-- Email address and LinkedIn URL for the contact buttons (placeholders until given)
-- Résumé PDF (placeholder until given)
-- Short bio text for the About panel
+- Short bio text for the About panel (Michael will provide it)
+- Photo for the About panel (`public/me.jpg`, Michael will provide it)
 - The `*.vercel.app` name to use
 - Confirm each project's draft copy is accurate (especially Ez Rentals' seeded-data protection, which came from its deployment plan)
