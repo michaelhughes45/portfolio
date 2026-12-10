@@ -13,9 +13,16 @@ import { SectionHead } from "@/components/shared/SectionHead";
 import { siteConfig } from "@/config/site";
 import { getAllProjects } from "@/lib/content/projects";
 
-export const metadata: Metadata = {
-  title: `${siteConfig.name} · ${siteConfig.role}`,
-  description: siteConfig.description,
+// Title and description are the defaults from the root layout.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  url: siteConfig.siteUrl,
+  jobTitle: siteConfig.role,
+  sameAs: [siteConfig.links.github],
 };
 
 export default function Home() {
@@ -24,6 +31,10 @@ export default function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <Hero projectCount={projects.length} />
       <TechMarquee items={siteConfig.marquee} />
 

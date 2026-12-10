@@ -17,7 +17,7 @@ export function ProjectCard({ project: p, index }: ProjectCardProps) {
     <Link
       href={`/projects/${p.slug}`}
       style={{ "--project": p.accent, "--project-2": p.accent2 } as React.CSSProperties}
-      className="group flex h-full flex-col rounded-[20px] border bg-card p-3 transition-[translate,border-color,box-shadow] duration-250 outline-none hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--project)_55%,var(--border))] hover:shadow-[0_24px_48px_-24px_color-mix(in_srgb,var(--project)_45%,transparent)] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+      className="group flex h-full flex-col rounded-[20px] border bg-card p-3 transition-[translate,border-color,box-shadow] duration-250 outline-none hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--project)_55%,var(--border))] hover:shadow-[0_24px_48px_-24px_color-mix(in_srgb,var(--project)_45%,transparent)] focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:hover:translate-y-0"
     >
       <BrowserFrame
         src={p.cover}

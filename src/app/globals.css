@@ -62,7 +62,7 @@
   --color-code-punctuation: #f0f0f0;
   --color-code-string: #c3e88d;
   --color-code-literal: #f78c6c;
-  --color-code-comment: #5c6478;
+  --color-code-comment: #8a91a3;
 
   --animate-marquee: marquee 40s linear infinite;
 
@@ -178,7 +178,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   /* Keeps anchor targets clear of the 64px sticky header. */
   html {

@@ -27,7 +27,7 @@ export function BrowserFrame({ src, alt, url, sizes, priority = false, name, cla
         <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-dot-red" />
         <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-dot-yellow" />
         <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-dot-green" />
-        <span className="ml-2 h-[26px] min-w-0 flex-1 truncate rounded-[7px] border bg-card px-2.5 font-mono text-xs leading-6 font-medium text-faint">
+        <span className="ml-2 h-[26px] min-w-0 flex-1 truncate rounded-[7px] border bg-card px-2.5 font-mono text-xs leading-6 font-medium text-muted-foreground">
           {host}
         </span>
       </div>

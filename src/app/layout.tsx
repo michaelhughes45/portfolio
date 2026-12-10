@@ -29,8 +29,14 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: `${siteConfig.name} · Portfolio`,
-  description: `${siteConfig.name}, ${siteConfig.role.toLowerCase()}. Live projects with case studies.`,
+  title: {
+    default: `${siteConfig.name} · ${siteConfig.role}`,
+    template: `%s · ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  // Pages don't set their own openGraph: it would replace this object. Title and description are filled in per page.
+  openGraph: { type: "website", siteName: siteConfig.name, locale: "en_US", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

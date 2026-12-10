@@ -45,7 +45,7 @@ export function CodeCard({ fileName, variable, fields, projectCount }: CodeCardP
         tabIndex={0}
         role="region"
         aria-label={`${fileName}: a summary of my stack`}
-        className="overflow-x-auto px-[22px] pt-5 pb-6 font-mono text-[13px] leading-[1.75] font-medium text-code-text outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset sm:text-sm"
+        className="overflow-x-auto px-[22px] pt-5 pb-6 font-mono text-[13px] leading-[1.75] font-medium text-code-text outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset sm:text-sm"
       >
         <span className="text-code-keyword">const</span> <span className="text-code-variable">{variable}</span>{" "}
         <span className="text-code-punctuation">=</span> {"{\n"}
