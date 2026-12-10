@@ -1,36 +1,18 @@
-# Current Feature: SEO and Share Images
+# Current Feature
 
-Make the site look good when shared (LinkedIn, Slack, email) and easy to find. Spec: `context/features/09-seo-share-images-spec.md`.
+<!-- Feature name and short description -->
 
 ## Status
 
-Completed
+<!-- Not Started | In Progress | Completed -->
 
 ## Goals
 
-- Root metadata in `layout.tsx`: `metadataBase` from `siteConfig.siteUrl`, title template `%s · Michael Hughes`, default description, `openGraph` (type website, site name), `twitter` card `summary_large_image`
-- Home share image `src/app/opengraph-image.tsx` (`next/og`, 1200×630): dark background, logo mark, "Michael Hughes", "Full-stack developer", project names as colored chips
-- Project share image `src/app/projects/[slug]/opengraph-image.tsx` for every project: gradient in the project's accents, name, tagline, 3 chips, "Michael Hughes" at the bottom
-- Bricolage Grotesque loaded for the share images
-- `src/app/sitemap.ts`: `/` and every published project page
-- `src/app/robots.ts`: allow all, point to the sitemap
-- `src/app/icon.svg` (MH logo mark) and `src/app/apple-icon.png` (180×180)
-- JSON-LD `Person` on the home page: name, url, jobTitle, `sameAs` GitHub
-- `seo-a11y-auditor` agent run, High and Medium findings fixed
-- Lighthouse (mobile) on `/` and one project page: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100
+<!-- Goals and requirements -->
 
 ## Notes
 
-- The spec lists LinkedIn in the JSON-LD `sameAs`; left out because LinkedIn was dropped from the site in spec 08.
-- `siteConfig.siteUrl` is still the placeholder `https://portfolio.vercel.app`. It must be the real URL by spec 10, or share images, the sitemap and robots point to the wrong site.
-- `next/og` supports only a subset of CSS (flexbox, no grid). Check `node_modules/next/dist/docs/` first.
-- Project names, colors and chips come from the content loader, never hard-coded.
-- Manual checks: `/opengraph-image`, `/projects/<slug>/opengraph-image`, `/sitemap.xml`, `/robots.txt`.
-- Share images can't use Tailwind or CSS variables, so `src/lib/share-image.tsx` holds the fonts, size, logo and a copy of the dark theme colors. Fonts are static Bricolage Grotesque TTFs (500, 800) with their OFL license in `src/app/fonts/`.
-- The hero no longer uses `Reveal`: it hid the first screen until JavaScript loaded (LCP 3.9 s → 0.9 s).
-- Focus rings are full-strength `ring-ring` (was `/50`, about 2:1 contrast).
-- Lighthouse mobile (local production build): `/` and `/projects/pokettrpg` both 100/100/100/100.
-- Turbopack can reuse stale CSS after a `globals.css` edit; delete `.next` and rebuild if a change doesn't show.
+<!-- Any extra notes -->
 
 ## History
 
@@ -45,3 +27,4 @@ Completed
 - **2026-11-11 — 06 Project Page:** `src/app/projects/[slug]/page.tsx` (`generateStaticParams`, `dynamicParams = false`, `notFound()`, per-project title/description; `--project`/`--project-2` on the wrapper; SSG ●). `src/components/project/`: `ProjectHero` (accent glows, back link, status, live/code buttons; takes `MetaRow` + cover `BrowserFrame` with `priority` as children), `MetaRow` (`dl`, 2×2 below 720px), `Toc` (client, sticky `top-24`, IntersectionObserver `-40% 0px -55% 0px`, `aria-current="location"`, hidden below 900px), `ProjectSection` (eyebrow in `text-project-ink` + h2; `scroll-mt-4` because it adds to the global 80px `scroll-padding-top`), `ProblemSolution`, `FeatureGrid`, `StackList` (badges `aria-hidden`), `ArchDiagram` (flex flow, arrows `aria-hidden`, sr-only summary, stacks below 720px), `Challenges` (`ol`), `ProjectPager` (hidden when only one project). `ProjectBody` renamed `MdxBody`. Section labels/headings in `siteConfig.projectSections`. Accent button now `color-mix(--project 75%, black)` so white text passes 4.5:1 (#16a34a was 3.3:1). Small labels use `text-muted-foreground` instead of `text-faint`. On Windows, stopping a background `next start`/`next dev` task can leave the node process holding the port; kill it by PID.
 - **2026-11-11 — 07 Project Write-ups:** `content/projects/pokettrpg.mdx` and `ez-rentals.mdx` added, `task-master.mdx` revised; every claim checked against each repo, then the content-reviewer's High findings fixed. Corrections vs the prototype copy: Task Master "76 unit tests" → "edge cases covered by unit tests", email verification is optional (off in production until a Resend domain is verified; reword when it's on), calendar is day/week/month; PokéTTRPG polls every 3 s, @smogon/calc runs with Gen 9 rules plus the app's own rules, PokeAPI supplies species/abilities/moves/evolutions (not items), status "Live · in development", timeline "2026 – present", unofficial fan-project note in the MDX body; Ez Rentals is plain JavaScript, uses `fetch` not Axios, only applies `helmet.crossOriginResourcePolicy`, issues a JWT that no route verifies (stated honestly in the security challenge), `isSeeded` guards only the listing/booking DELETE routes plus a nightly GitHub Actions reseed, role "Solo: design, build, deploy (school capstone)". Covers 1280×800 light from the live sites with Playwright (viewport screenshot, scrollbars hidden via injected CSS): Task Master sign-in page (the seeded demo user only exists on the dev DB), PokéTTRPG landing page, Ez Rentals `/properties/search/all` with the demo banner kept; Ez Rentals compressed with sharp palette PNG (562 → 182 KB). Playwright MCP can only save inside the project (use `.playwright-mcp/`). YAML values containing `: ` must be quoted.
 - **2026-12-09 — 08 About and Contact:** Michael decided against a résumé on the site for now, and against LinkedIn. Removed the hero "Résumé" and About "Download résumé"/"LinkedIn" buttons and `links.resume`/`links.linkedin`; `LinkedInIcon` kept in `BrandIcons` for later. `siteConfig.email` (`michaeledhughes@gmail.com`) replaces `links.email`; About shows a plain `mailto:` "Email me" button with the address as `select-all` mono text below it. Bio placeholder and photo deferred (Michael will provide them). Overview and spec 08 updated (résumé and LinkedIn on the Roadmap). No `href="#"` links remain.
+- **2026-12-10 — 09 SEO and Share Images:** Root metadata in `layout.tsx` (title template `%s · Michael Hughes`, `openGraph` with `url: "./"`, `summary_large_image`); pages set only title/description/canonical, because a page-level `openGraph` replaces the root one. JSON-LD `Person` on the home page (`sameAs` GitHub only). `opengraph-image.tsx` for home and `/projects/[slug]` (static, one generic alt for all projects), sharing `src/lib/share-image.tsx` (fonts, size, logo, copy of the dark theme colors, since `next/og` can't read Tailwind or CSS variables). Static Bricolage Grotesque TTFs (500, 800) + OFL license in `src/app/fonts/`. `sitemap.ts`, `robots.ts`, `icon.svg` (conic gradient drawn as wedges, "MH" as outlines; the share images read it too), `apple-icon.png`. Audit fixes: focus rings `ring-ring` instead of `/50` (was about 2:1), logo link and theme toggle at least 44px, `text-muted-foreground` in `BrowserFrame` and `TechMarquee`, lighter `--color-code-comment`. `Hero` no longer uses `Reveal`, which hid it until hydration (LCP 3.9 s → 0.9 s); don't put `Reveal` on first-screen content. Lighthouse mobile on `/` and `/projects/pokettrpg` (local build): 100 in all four categories. `siteUrl` is still a placeholder; spec 10 must set it. Turbopack can reuse stale CSS after a `globals.css` edit; delete `.next` and rebuild if a change doesn't show.
