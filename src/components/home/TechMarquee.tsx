@@ -13,7 +13,7 @@ export function TechMarquee({ items }: TechMarqueeProps) {
         {[...items, ...items].map((item, i) => (
           <span
             key={i}
-            className="flex items-center gap-10 pr-10 font-display text-[15px] font-semibold whitespace-nowrap text-faint after:text-[10px] after:text-border after:content-['✦']"
+            className="flex items-center gap-10 pr-10 font-display text-[15px] font-semibold whitespace-nowrap text-muted-foreground after:text-[10px] after:text-border after:content-['✦']"
           >
             {item}
           </span>

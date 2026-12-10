@@ -24,7 +24,7 @@ function PagerLink({ project: p, direction }: PagerLinkProps) {
       rel={direction}
       style={{ "--project": p.accent, "--project-2": p.accent2 } as React.CSSProperties}
       className={cn(
-        "rounded-[16px] border bg-card p-6 outline-none transition-[translate,border-color] duration-200 hover:-translate-y-0.5 hover:border-(--project) focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0",
+        "rounded-[16px] border bg-card p-6 outline-none transition-[translate,border-color] duration-200 hover:-translate-y-0.5 hover:border-(--project) focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:hover:translate-y-0",
         isNext && "min-[520px]:text-right",
       )}
     >

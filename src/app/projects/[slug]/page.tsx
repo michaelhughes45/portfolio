@@ -25,7 +25,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return { title: `${project.name} · ${siteConfig.name}`, description: project.tagline };
+  return {
+    title: project.name,
+    description: project.tagline,
+    alternates: { canonical: `/projects/${project.slug}` },
+  };
 }
 
 const SECTIONS = siteConfig.projectSections;

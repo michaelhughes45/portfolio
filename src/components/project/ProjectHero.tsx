@@ -22,7 +22,7 @@ export function ProjectHero({ project: p, children }: ProjectHeroProps) {
       <Container className="relative">
         <Link
           href="/"
-          className="mb-5 inline-flex h-11 items-center gap-2 rounded-md text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="mb-5 inline-flex h-11 items-center gap-2 rounded-md text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
           Back to home

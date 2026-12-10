@@ -1,18 +1,36 @@
-# Current Feature
+# Current Feature: SEO and Share Images
 
-<!-- Feature name and short description -->
+Make the site look good when shared (LinkedIn, Slack, email) and easy to find. Spec: `context/features/09-seo-share-images-spec.md`.
 
 ## Status
 
-<!-- Not Started | In Progress | Completed -->
+Completed
 
 ## Goals
 
-<!-- Goals and requirements -->
+- Root metadata in `layout.tsx`: `metadataBase` from `siteConfig.siteUrl`, title template `%s · Michael Hughes`, default description, `openGraph` (type website, site name), `twitter` card `summary_large_image`
+- Home share image `src/app/opengraph-image.tsx` (`next/og`, 1200×630): dark background, logo mark, "Michael Hughes", "Full-stack developer", project names as colored chips
+- Project share image `src/app/projects/[slug]/opengraph-image.tsx` for every project: gradient in the project's accents, name, tagline, 3 chips, "Michael Hughes" at the bottom
+- Bricolage Grotesque loaded for the share images
+- `src/app/sitemap.ts`: `/` and every published project page
+- `src/app/robots.ts`: allow all, point to the sitemap
+- `src/app/icon.svg` (MH logo mark) and `src/app/apple-icon.png` (180×180)
+- JSON-LD `Person` on the home page: name, url, jobTitle, `sameAs` GitHub
+- `seo-a11y-auditor` agent run, High and Medium findings fixed
+- Lighthouse (mobile) on `/` and one project page: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100
 
 ## Notes
 
-<!-- Any extra notes -->
+- The spec lists LinkedIn in the JSON-LD `sameAs`; left out because LinkedIn was dropped from the site in spec 08.
+- `siteConfig.siteUrl` is still the placeholder `https://portfolio.vercel.app`. It must be the real URL by spec 10, or share images, the sitemap and robots point to the wrong site.
+- `next/og` supports only a subset of CSS (flexbox, no grid). Check `node_modules/next/dist/docs/` first.
+- Project names, colors and chips come from the content loader, never hard-coded.
+- Manual checks: `/opengraph-image`, `/projects/<slug>/opengraph-image`, `/sitemap.xml`, `/robots.txt`.
+- Share images can't use Tailwind or CSS variables, so `src/lib/share-image.tsx` holds the fonts, size, logo and a copy of the dark theme colors. Fonts are static Bricolage Grotesque TTFs (500, 800) with their OFL license in `src/app/fonts/`.
+- The hero no longer uses `Reveal`: it hid the first screen until JavaScript loaded (LCP 3.9 s → 0.9 s).
+- Focus rings are full-strength `ring-ring` (was `/50`, about 2:1 contrast).
+- Lighthouse mobile (local production build): `/` and `/projects/pokettrpg` both 100/100/100/100.
+- Turbopack can reuse stale CSS after a `globals.css` edit; delete `.next` and rebuild if a change doesn't show.
 
 ## History
 

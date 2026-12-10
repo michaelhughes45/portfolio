@@ -4,7 +4,6 @@ import { GitHubIcon } from "@/components/shared/BrandIcons";
 import { Container } from "@/components/shared/Container";
 import { ExternalAnchor } from "@/components/shared/ExternalAnchor";
 import { Glow } from "@/components/shared/Glow";
-import { Reveal } from "@/components/shared/Reveal";
 import { StatusDot } from "@/components/shared/StatusDot";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -22,7 +21,8 @@ export function Hero({ projectCount }: HeroProps) {
       <Glow className="-top-20 -left-30 size-[420px] bg-brand" />
       <Glow className="top-30 -right-25 size-[380px] bg-green-600" />
       <Container className="relative grid grid-cols-1 items-center gap-10 min-[900px]:grid-cols-[1.15fr_0.85fr] min-[900px]:gap-14">
-        <Reveal>
+        {/* No Reveal here: it would hide the first screen until JavaScript loads. */}
+        <div>
           <StatusDot>{status}</StatusDot>
           <h1 className="mt-[18px] mb-[22px] text-[clamp(44px,7vw,80px)] font-extrabold">
             {hero.headline.line1}
@@ -44,10 +44,8 @@ export function Hero({ projectCount }: HeroProps) {
               </ExternalAnchor>
             </Button>
           </div>
-        </Reveal>
-        <Reveal delay={0.1} className="min-w-0">
-          <CodeCard {...codeCard} projectCount={projectCount} />
-        </Reveal>
+        </div>
+        <CodeCard {...codeCard} projectCount={projectCount} />
       </Container>
     </section>
   );

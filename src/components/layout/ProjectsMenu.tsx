@@ -28,7 +28,7 @@ export function ProjectsMenu({ projects }: ProjectsMenuProps) {
 
   return (
     <DropdownMenu modal={false}>
-      <DropdownMenuTrigger className="inline-flex h-11 items-center gap-1 rounded-[8px] px-3 text-[14.5px] font-medium text-muted-foreground transition-colors outline-none hover:bg-surface-2 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=open]:bg-surface-2 data-[state=open]:text-foreground">
+      <DropdownMenuTrigger className="inline-flex h-11 items-center gap-1 rounded-[8px] px-3 text-[14.5px] font-medium text-muted-foreground transition-colors outline-none hover:bg-surface-2 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring data-[state=open]:bg-surface-2 data-[state=open]:text-foreground">
         Projects
         <ChevronDown aria-hidden="true" className="size-3.5" />
       </DropdownMenuTrigger>
